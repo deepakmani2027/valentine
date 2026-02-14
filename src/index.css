@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 340 60% 12%;
+    --foreground: 340 100% 95%;
+    --card: 340 50% 18%;
+    --card-foreground: 340 100% 95%;
+    --popover: 340 50% 18%;
+    --popover-foreground: 340 100% 95%;
+    --primary: 340 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 60% 25%;
+    --secondary-foreground: 340 100% 95%;
+    --muted: 340 40% 20%;
+    --muted-foreground: 340 30% 70%;
+    --accent: 20 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 340 40% 25%;
+    --input: 340 40% 25%;
+    --ring: 340 80% 55%;
+    --radius: 0.75rem;
+    --sidebar-background: 340 50% 15%;
+    --sidebar-foreground: 340 100% 95%;
+    --sidebar-primary: 340 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 340 40% 20%;
+    --sidebar-accent-foreground: 340 100% 95%;
+    --sidebar-border: 340 40% 25%;
+    --sidebar-ring: 340 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Quicksand', sans-serif;
+  }
+}
+
+@keyframes float-heart {
+  0% { transform: translateY(100vh) rotate(0deg) scale(0); opacity: 0; }
+  10% { opacity: 1; transform: translateY(80vh) rotate(20deg) scale(1); }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 20px hsl(340 80% 55% / 0.5), 0 0 40px hsl(340 80% 55% / 0.3); }
+  50% { text-shadow: 0 0 30px hsl(340 80% 55% / 0.8), 0 0 60px hsl(340 80% 55% / 0.5), 0 0 80px hsl(340 80% 55% / 0.3); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes envelope-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes unfold {
+  0% { transform: scaleY(0) rotateX(90deg); opacity: 0; }
+  100% { transform: scaleY(1) rotateX(0deg); opacity: 1; }
+}
+
+@keyframes fold-up {
+  0% { transform: scaleY(1) rotateX(0deg); opacity: 1; }
+  100% { transform: scaleY(0) rotateX(90deg); opacity: 0; }
+}
+
+.animate-fold-up {
+  animation: fold-up 0.8s ease-in forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes heart-burst {
+  0% { transform: scale(0); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.8; }
+  100% { transform: scale(0) translateY(-100px); opacity: 0; }
+}
+
+.animate-float-heart {
+  animation: float-heart linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-envelope-bounce {
+  animation: envelope-bounce 2s ease-in-out infinite;
+}
+
+.animate-unfold {
+  animation: unfold 1s ease-out forwards;
+}
+
+.animate-heart-burst {
+  animation: heart-burst 0.8s ease-out forwards;
+}
+
+.font-romantic {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-handwritten {
+  font-family: 'Dancing Script', cursive;
+}
+
+@keyframes large-heart-pulse {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  20% { transform: scale(1) rotate(0deg); opacity: 1; }
+  80% { transform: scale(1.1) rotate(5deg); opacity: 0.9; }
+  100% { transform: scale(1.2) rotate(0deg); opacity: 0; }
+}
+
+@keyframes heart-glow {
+  0% { width: 200px; height: 200px; opacity: 0; }
+  20% { width: 250px; height: 250px; opacity: 0.6; }
+  100% { width: 500px; height: 500px; opacity: 0; }
+}
+
+.animate-large-heart-pulse {
+  animation: large-heart-pulse 2s ease-out forwards;
+}
+
+.animate-heart-glow {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px solid hsl(340 80% 55% / 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 40px hsl(340 80% 55% / 0.5), 0 0 80px hsl(340 80% 55% / 0.3);
+  animation: heart-glow 2s ease-out forwards;
+}
