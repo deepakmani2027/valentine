@@ -1,0 +1,176 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    ALBUM IMAGES - QUICK SETUP GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+Your Valentine Album is ready! Follow these simple steps to add your photos:
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 1: Create the Album Folder
+─────────────────────────────────────────────────────────────────────────────
+
+Run this command in terminal:
+
+    mkdir -p public/album
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 2: Save Your 7 Photos
+─────────────────────────────────────────────────────────────────────────────
+
+Copy your photos to public/album/ with these exact filenames:
+
+    photo1.jpg  → Anjali's beautiful smile (A Quick Snap From My Day)
+    photo2.jpg  → Couple together (Just a Wednesday)
+    photo3.jpg  → Monday moment (close-up)
+    photo4.jpg  → Sunday at temple (formal photo)
+    photo5.jpg  → Feet together (Footstep Moments)
+    photo6.jpg  → Anjali eating (Snack Time Love)
+    photo7.jpg  → Elevator selfie (Elevator Selfie)
+
+Result should look like:
+    public/album/photo1.jpg
+    public/album/photo2.jpg
+    public/album/photo3.jpg
+    public/album/photo4.jpg
+    public/album/photo5.jpg
+    public/album/photo6.jpg
+    public/album/photo7.jpg
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 3: Update the Code
+─────────────────────────────────────────────────────────────────────────────
+
+Open: src/pages/Index.tsx
+
+Find: const pages = [ ... ]
+
+In the pages array, add imageUrl to each page (not cover/back-cover):
+
+EXAMPLE - For page 1 (A Quick Snap From My Day):
+
+    {
+      title: "A Quick Snap From My Day",
+      caption: "Beautiful moments with you 💕",
+      story: "A candid moment capturing your beautiful smile...",
+      bgColor: "bg-gradient-to-br from-pink-200 to-rose-200",
+      emoji: "💕",
+      imageUrl: "/album/photo1.jpg",  ← ADD THIS LINE
+    },
+
+EXAMPLE - For page 2 (Just a Wednesday):
+
+    {
+      title: "Just a Wednesday",
+      caption: "Every day feels like a celebration with you ✨",
+      story: "Just a Wednesday with you, and it feels like...",
+      bgColor: "bg-gradient-to-br from-purple-200 to-pink-200",
+      emoji: "✨",
+      imageUrl: "/album/photo2.jpg",  ← ADD THIS LINE
+    },
+
+DO THIS FOR ALL 7 PAGES:
+    - photo1.jpg for page 1
+    - photo2.jpg for page 2
+    - photo3.jpg for page 3
+    - photo4.jpg for page 4
+    - photo5.jpg for page 5
+    - photo6.jpg for page 6
+    - photo7.jpg for page 7
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 4: Update Image Display (Rendering Logic)
+─────────────────────────────────────────────────────────────────────────────
+
+Find around line 347 in src/pages/Index.tsx the section:
+
+    {!page.type && (
+      <div className="space-y-2 sm:space-y-3 w-full h-full...
+
+Replace it with:
+
+    {!page.type && (
+      <div className="space-y-2 sm:space-y-3 w-full h-full flex flex-col justify-between py-2 sm:py-3">
+        {page.imageUrl ? (
+          <>
+            <img 
+              src={page.imageUrl} 
+              alt={page.title}
+              className="w-full h-24 sm:h-32 object-cover rounded-lg mb-2"
+            />
+            <div>
+              <div className="text-4xl sm:text-5xl mb-2">{page.emoji}</div>
+              <h2 className="font-romantic text-lg sm:text-2xl font-bold drop-shadow-lg">{page.title}</h2>
+              <p className="text-xs sm:text-xs font-handwritten drop-shadow-lg mt-1">{page.caption}</p>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="text-4xl sm:text-5xl mb-2">{page.emoji}</div>
+            <h2 className="font-romantic text-lg sm:text-2xl font-bold drop-shadow-lg">{page.title}</h2>
+            <p className="text-xs sm:text-xs font-handwritten drop-shadow-lg mt-1">{page.caption}</p>
+          </>
+        )}
+        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-2 sm:p-3 flex-1 flex items-center min-h-16 sm:min-h-20">
+          <p className="text-xs sm:text-xs leading-tight drop-shadow-lg">{page.story}</p>
+        </div>
+        <div className="flex justify-center gap-1 text-lg sm:text-xl">
+          💕 ✨ 💕
+        </div>
+      </div>
+    )}
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 5: Build and Test
+─────────────────────────────────────────────────────────────────────────────
+
+    npm run build
+    npm run dev
+
+Navigate through:
+    1. Click "Yes! 💖" on the proposal
+    2. Click "Open with Love 💌" on the envelope
+    3. Click "View Our Album 📸" on the letter
+    4. Enjoy flipping through your beautiful memories!
+
+─────────────────────────────────────────────────────────────────────────────
+TROUBLESHOOTING
+─────────────────────────────────────────────────────────────────────────────
+
+❌ Images not showing?
+   ✓ Check: public/album/photoX.jpg exists
+   ✓ Rebuild: npm run build
+   ✓ Clear cache: Cmd+Shift+Del
+
+❌ App won't build?
+   ✓ Check for typos in /album/photoX.jpg paths
+   ✓ Ensure imageUrl is quoted: "/album/photo1.jpg"
+
+❌ Images look cut off?
+   ✓ Adjust className: h-24 sm:h-32 to a different value
+   ✓ Try object-contain instead of object-cover
+
+─────────────────────────────────────────────────────────────────────────────
+IMAGE SPECIFICATIONS
+─────────────────────────────────────────────────────────────────────────────
+
+Format:      JPG or PNG
+Size:        1-2 MB per image
+Dimension:   Portrait (9:12 ratio works best)
+Quality:     High quality photos look amazing!
+
+Recommended dimensions: 800x1200 pixels
+
+─────────────────────────────────────────────────────────────────────────────
+YOUR ALBUM INCLUDES
+─────────────────────────────────────────────────────────────────────────────
+
+✨ Professional book design with cover and back cover
+✨ Smooth page turning animations (600ms flip)
+✨ Progress bar showing your reading position
+✨ Responsive design for all devices (mobile to desktop)
+✨ Beautiful gradient backgrounds per memory
+✨ Romantic emojis and messages
+✨ Easy navigation (Previous/Next buttons)
+
+═══════════════════════════════════════════════════════════════════════════════
+                         Happy Valentine's Day! 💕✨
+═══════════════════════════════════════════════════════════════════════════════
